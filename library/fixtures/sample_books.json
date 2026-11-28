@@ -1,0 +1,67 @@
+[
+  {
+    "model": "library.book",
+    "pk": 1,
+    "fields": {
+      "title": "The Pragmatic Programmer",
+      "author": "Andrew Hunt and David Thomas",
+      "isbn": "9780201616224",
+      "category": "Software Development",
+      "total_copies": 3,
+      "available_copies": 3,
+      "added_at": "2026-01-01T09:00:00Z"
+    }
+  },
+  {
+    "model": "library.book",
+    "pk": 2,
+    "fields": {
+      "title": "Clean Code",
+      "author": "Robert C. Martin",
+      "isbn": "9780132350884",
+      "category": "Software Development",
+      "total_copies": 2,
+      "available_copies": 2,
+      "added_at": "2026-01-01T09:00:00Z"
+    }
+  },
+  {
+    "model": "library.book",
+    "pk": 3,
+    "fields": {
+      "title": "Python Crash Course",
+      "author": "Eric Matthes",
+      "isbn": "9781718502703",
+      "category": "Programming",
+      "total_copies": 4,
+      "available_copies": 4,
+      "added_at": "2026-01-01T09:00:00Z"
+    }
+  },
+  {
+    "model": "library.book",
+    "pk": 4,
+    "fields": {
+      "title": "Designing Data-Intensive Applications",
+      "author": "Martin Kleppmann",
+      "isbn": "9781449373320",
+      "category": "Computer Science",
+      "total_copies": 2,
+      "available_copies": 2,
+      "added_at": "2026-01-01T09:00:00Z"
+    }
+  },
+  {
+    "model": "library.book",
+    "pk": 5,
+    "fields": {
+      "title": "Introduction to Algorithms",
+      "author": "Thomas H. Cormen and others",
+      "isbn": "9780262046305",
+      "category": "Computer Science",
+      "total_copies": 1,
+      "available_copies": 1,
+      "added_at": "2026-01-01T09:00:00Z"
+    }
+  }
+]

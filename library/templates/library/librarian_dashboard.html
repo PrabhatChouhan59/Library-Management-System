@@ -1,0 +1,35 @@
+{% extends 'library/base.html' %}
+{% block title %}Librarian dashboard | My Library{% endblock %}
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div><h1 class="h2 mb-1">Librarian dashboard</h1><p class="text-muted mb-0">Quick overview of library activity.</p></div>
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-primary" href="{% url 'book_create' %}">Add book</a>
+        <a class="btn btn-primary" href="{% url 'issue_loan' %}">Issue a book</a>
+    </div>
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3"><div class="card border-0 shadow-sm"><div class="card-body"><div class="text-muted small">Books</div><div class="display-6">{{ total_books }}</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card border-0 shadow-sm"><div class="card-body"><div class="text-muted small">Members</div><div class="display-6">{{ total_members }}</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card border-0 shadow-sm"><div class="card-body"><div class="text-muted small">Active loans</div><div class="display-6">{{ active_loans }}</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card border-0 shadow-sm"><div class="card-body"><div class="text-muted small">Overdue</div><div class="display-6 text-danger">{{ overdue_loans }}</div></div></div></div>
+</div>
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white py-3"><h2 class="h5 mb-0">Recent loans</h2></div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light"><tr><th>Book</th><th>Member</th><th>Due date</th><th>Status</th><th>Fine</th><th></th></tr></thead>
+            <tbody>
+            {% for loan in loans %}
+                <tr>
+                    <td>{{ loan.book.title }}</td><td>{{ loan.member }}</td><td>{{ loan.due_date|date:'d M Y' }}</td>
+                    <td>{% if loan.is_returned %}<span class="badge text-bg-success">Returned</span>{% elif loan.is_overdue %}<span class="badge text-bg-danger">Overdue</span>{% else %}<span class="badge text-bg-primary">Active</span>{% endif %}</td>
+                    <td>₹{{ loan.fine_amount|floatformat:2 }}</td>
+                    <td>{% if not loan.is_returned %}<form method="post" action="{% url 'return_loan' loan.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-success">Mark returned</button></form>{% endif %}</td>
+                </tr>
+            {% empty %}<tr><td colspan="6" class="text-center text-muted py-4">No loans have been created yet.</td></tr>{% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

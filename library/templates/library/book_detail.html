@@ -1,0 +1,37 @@
+{% extends 'library/base.html' %}
+{% block title %}{{ book.title }} | My Library{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <a href="{% url 'book_list' %}" class="text-decoration-none">&larr; Back to catalogue</a>
+        <div class="card border-0 shadow-sm mt-3">
+            <div class="card-body p-4">
+                <span class="badge text-bg-secondary mb-3">{{ book.category|default:'General' }}</span>
+                <h1 class="h2">{{ book.title }}</h1>
+                <p class="lead text-muted">by {{ book.author }}</p>
+                <hr>
+                <dl class="row mb-4">
+                    <dt class="col-sm-4">ISBN</dt><dd class="col-sm-8">{{ book.isbn }}</dd>
+                    <dt class="col-sm-4">Total copies</dt><dd class="col-sm-8">{{ book.total_copies }}</dd>
+                    <dt class="col-sm-4">Available copies</dt><dd class="col-sm-8">{{ book.available_copies }}</dd>
+                </dl>
+                {% if book.available_copies > 0 %}
+                    {% if user.is_authenticated and user.member.role == 'member' %}
+                        <form method="post" action="{% url 'borrow_book' book.pk %}">
+                            {% csrf_token %}
+                            <button class="btn btn-primary" type="submit">Borrow this book</button>
+                        </form>
+                    {% elif not user.is_authenticated %}
+                        <a class="btn btn-primary" href="{% url 'login' %}?next={% url 'book_detail' book.pk %}">Log in to borrow</a>
+                    {% endif %}
+                {% else %}
+                    <button class="btn btn-secondary" disabled>Not available right now</button>
+                {% endif %}
+                {% if user.is_authenticated and user.is_staff or user.is_superuser or user.is_authenticated and user.member.role == 'librarian' %}
+                    <a class="btn btn-outline-secondary ms-2" href="{% url 'book_update' book.pk %}">Edit book</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

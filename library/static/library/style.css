@@ -1,0 +1,16 @@
+body {
+    min-height: 100vh;
+}
+
+.card {
+    border-radius: 0.8rem;
+}
+
+.navbar-brand {
+    letter-spacing: 0.2px;
+}
+
+dl dt {
+    color: #6c757d;
+    font-weight: 600;
+}

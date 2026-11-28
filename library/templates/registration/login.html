@@ -1,0 +1,17 @@
+{% extends 'library/base.html' %}
+{% block title %}Log in | My Library{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-6 col-lg-5">
+    <div class="card border-0 shadow-sm"><div class="card-body p-4">
+        <h1 class="h3 mb-3">Log in</h1>
+        {% if form.errors %}<div class="alert alert-danger">Username or password is incorrect. Please try again.</div>{% endif %}
+        <form method="post">{% csrf_token %}
+            <div class="mb-3"><label class="form-label" for="id_username">Username</label><input class="form-control" type="text" name="username" id="id_username" autocomplete="username" required autofocus></div>
+            <div class="mb-3"><label class="form-label" for="id_password">Password</label><input class="form-control" type="password" name="password" id="id_password" autocomplete="current-password" required></div>
+            {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+            <button class="btn btn-primary w-100" type="submit">Log in</button>
+        </form>
+        <p class="text-muted small mt-3 mb-0">New to the library? <a href="{% url 'register' %}">Create an account</a>.</p>
+    </div></div>
+</div></div>
+{% endblock %}
